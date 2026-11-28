@@ -22,6 +22,12 @@
         ]
       },
       {
+        "title": "Playing together, only with people you know",
+        "paras": [
+          "Playing side by side starts when you tell each other a match number or send a link. Nobody is matched with strangers, and there is no chat. All the other players see is the name you chose and your score."
+        ]
+      },
+      {
         "title": "Personal information kept to a minimum",
         "paras": [
           "No accounts and no sign-in. We don't ask for an age, and progress is saved only on the device. Photos used in a custom theme stay on the device. Only when you play side by side do your score and the name you choose (it can be left empty) pass briefly through our server, so the players can see each other's scores. They are deleted within 10 minutes after the match, and nothing that identifies the device is sent.",
@@ -32,13 +38,13 @@
       {
         "title": "No internet needed",
         "paras": [
-          "Every game can be played to the end without an internet connection."
+          "Every game can be played to the end without an internet connection. Only playing side by side needs the internet, and without a connection each person simply plays on their own."
         ]
       },
       {
-        "title": "Real fossils, stars and flowers",
+        "title": "Real fossils, stars, flowers and evolution",
         "paras": [
-          "The prehistoric animals, constellations and flowers in the games are all real. Completing one opens a short note about it, which can be nice to read together."
+          "The prehistoric animals, constellations, flowers and stages of evolution in the games all come from the real world. Completing one opens a short note about it, which can be nice to read together."
         ]
       },
       {
@@ -73,6 +79,12 @@
         ]
       },
       {
+        "title": "함께 하기는 아는 사람끼리",
+        "paras": [
+          "옆 사람과 함께 하기는 대결 번호를 서로 알려 주거나 링크를 보내서 시작해요. 모르는 사람과 자동으로 연결되지 않고, 채팅도 없어요. 서로에게 보이는 건 직접 정한 이름과 점수뿐이에요."
+        ]
+      },
+      {
         "title": "개인정보는 최소한으로",
         "paras": [
           "계정과 로그인이 없어요. 나이는 묻지 않고, 진행 기록은 기기에만 저장돼요. 나만의 테마에 넣은 사진도 기기 밖으로 나가지 않아요. 옆 사람과 함께 하기를 할 때만, 서로의 점수를 보여 주려고 점수와 직접 정한 이름(비워 둬도 돼요)이 저희 서버를 잠깐 거쳐 가요. 경기가 끝나면 10분 안에 지워지고, 누구의 기기인지 알 수 있는 정보는 받지 않아요.",
@@ -83,13 +95,13 @@
       {
         "title": "인터넷 없이도",
         "paras": [
-          "모든 게임은 인터넷 연결 없이 끝까지 할 수 있어요."
+          "모든 게임은 인터넷 연결 없이 끝까지 할 수 있어요. 인터넷이 필요한 건 옆 사람과 함께 하기뿐이고, 연결이 없으면 각자 플레이로 이어져요."
         ]
       },
       {
-        "title": "진짜 화석, 별, 꽃",
+        "title": "진짜 화석, 별, 꽃, 그리고 진화",
         "paras": [
-          "게임에 나오는 고생물과 별자리, 꽃은 모두 실제로 있는 것들이에요. 하나를 완성하면 짧은 설명이 함께 열려요. 아이와 같이 읽어 보셔도 좋아요."
+          "게임에 나오는 고생물과 별자리, 꽃, 진화의 단계는 모두 실제 세상에서 가져왔어요. 하나를 완성하면 짧은 설명이 함께 열려요. 아이와 같이 읽어 보셔도 좋아요."
         ]
       },
       {
