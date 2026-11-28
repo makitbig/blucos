@@ -12,6 +12,15 @@
   ],
   "shorts": [
     {
+      "id": "mfjNFLp_V5o",
+      "lang": "en",
+      "title": {
+        "en": "Digging up a whole T. rex"
+      },
+      "game": "fossildig",
+      "poster": "assets/shorts/mfjNFLp_V5o.jpg"
+    },
+    {
       "id": "ue8C0kZVfc4",
       "lang": "en",
       "title": {
@@ -170,6 +179,7 @@
     "7fuaO6_qeyU",
     "YNoInoGaJ78",
     "6zc3DUoemEQ",
-    "ue8C0kZVfc4"
+    "ue8C0kZVfc4",
+    "mfjNFLp_V5o"
   ]
 }
