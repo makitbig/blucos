@@ -2,6 +2,29 @@
   "_comment": "News posts, newest first. Each post: id (used as the anchor), date (YYYY-MM-DD), optional game (shows its store buttons and a link to its page), title and paragraphs per language.",
   "posts": [
     {
+      "id": "evolution2048-play",
+      "date": "2026-11-28",
+      "game": "evolution2048",
+      "title": {
+        "en": "Our second game, Evolution 2048, is on Google Play",
+        "ko": "두 번째 게임 Evolution 2048이 Google Play에 나왔어요"
+      },
+      "paras": {
+        "en": [
+          "On November 28, 2026, Evolution 2048 arrived on Google Play. It is our second game, and our first on Android.",
+          "It is the 2048 you know, with living tiles. When two of the same tiles meet, they merge and evolve: bacteria become jellyfish, fish crawl onto land, dinosaurs rule the earth, and a human appears on the 2048 tile. Each new stage comes with a short fun fact.",
+          "There are other themes too, like gems, plain numbers and space, and you can make your own theme with your photos and names. Photos never leave your phone.",
+          "The App Store version is on its way. If you get stuck or have an idea, email us. We read every message."
+        ],
+        "ko": [
+          "2026년 11월 28일, Evolution 2048이 Google Play에 올라갔어요. Blucos의 두 번째 게임이자, Android로 나온 첫 게임이에요.",
+          "익숙한 2048인데, 타일이 살아 있어요. 같은 타일 두 개가 만나면 합쳐지며 진화해요. 박테리아는 해파리가 되고, 물고기는 땅으로 올라오고, 공룡이 지구를 지배하다가, 마침내 2048 타일에서 인간이 나타나요. 새 단계마다 짧은 과학 이야기도 함께 열려요.",
+          "보석, 숫자, 우주 같은 다른 테마도 있고, 내 사진과 이름으로 나만의 테마를 만들 수도 있어요. 사진은 폰 밖으로 나가지 않아요.",
+          "App Store 버전도 곧 나와요. 막히는 곳이나 바라는 점이 있으면 메일로 알려 주세요. 하나하나 읽어요."
+        ]
+      }
+    },
+    {
       "id": "fossildig-launch",
       "date": "2026-11-17",
       "game": "fossildig",
