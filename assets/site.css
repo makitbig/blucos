@@ -85,6 +85,7 @@ h2 { font-size: 30px; margin: 0 0 6px; }
 
 /* videos */
 .shorts { display: grid; grid-template-columns: repeat(2, minmax(0, 230px)); gap: 16px; }
+@media (min-width: 760px) { .shorts { grid-template-columns: repeat(4, minmax(0, 230px)); } }  /* one per game, up to four in a row */
 .short, .short-frame { position: relative; width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
 .short { padding: 0; cursor: pointer; display: block; transition: transform 0.3s; }
 .short:hover { transform: translateY(-6px) rotate(-1deg); }

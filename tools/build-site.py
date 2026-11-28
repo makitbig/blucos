@@ -106,9 +106,19 @@ def card(g, lang, t, up, i=0):
 
 
 def shorts_for(lang):
-    # Videos marked with a "lang" show only on that language's pages (the first two are shown); others show everywhere.
+    # One video per game, the newest (tools/sync-shorts.py adds new ones at the top), in the order the games are
+    # listed; a game with no video is left out (the user, 2026-11-29). Videos marked with a "lang" show only on that
+    # language's pages; others show everywhere.
     ok = lambda s, l: s.get('lang') in (None, l)
-    return [s for s in SITE['shorts'] if ok(s, lang)] or [s for s in SITE['shorts'] if ok(s, 'en')]
+    pool = [s for s in SITE['shorts'] if ok(s, lang)] or [s for s in SITE['shorts'] if ok(s, 'en')]
+    out = []
+    for g in GAMES:
+        if g.get('hidden'):
+            continue
+        hit = next((s for s in pool if s.get('game') == g['id']), None)
+        if hit:
+            out.append(hit)
+    return out
 
 
 def short(s, lang, t, up):
@@ -627,7 +637,7 @@ def build(lang):
     <section id="shorts" class="band">
       <h2>{e(t['shorts.title'])}</h2>
       <p class="sub">{e(t['shorts.text'])}</p>
-      <div class="shorts">{''.join(short(s, lang, t, up) for s in shorts_for(lang)[:2])}
+      <div class="shorts">{''.join(short(s, lang, t, up) for s in shorts_for(lang))}
       </div>
       <p class="note">{e(t['shorts.note'])}</p>
     </section>{SHORTS_JS}'''
