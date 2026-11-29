@@ -12,6 +12,15 @@
   ],
   "shorts": [
     {
+      "id": "Q0ffxUKopCA",
+      "lang": "en",
+      "title": {
+        "en": "Flag the rocks, tap the number"
+      },
+      "game": "fossildig",
+      "poster": "assets/shorts/Q0ffxUKopCA.jpg"
+    },
+    {
       "id": "mfjNFLp_V5o",
       "lang": "en",
       "title": {
@@ -180,6 +189,7 @@
     "YNoInoGaJ78",
     "6zc3DUoemEQ",
     "ue8C0kZVfc4",
-    "mfjNFLp_V5o"
+    "mfjNFLp_V5o",
+    "Q0ffxUKopCA"
   ]
 }
