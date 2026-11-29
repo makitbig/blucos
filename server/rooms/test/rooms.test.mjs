@@ -58,24 +58,41 @@ r = await get('');
 assert.equal(r.body.you, -1);
 ok('polling');
 
-r = await post('join', { p: key(), n: 'late' });
-assert.equal(r.body.players.length, 3);
-ok('join during a running round adds the player');
+const late = key(); // joins mid-round, as does 'again'
+r = await post('join', { p: late, n: 'late' });
+assert.equal(r.body.players.length, 3); assert.equal(r.body.players[2].late, true); assert.equal(r.body.players[2].done, true);
+ok('join during a running round: in the waiting room, not in that round');
 
-await post('score', { p: b, s: 980, done: true });
-r = await post('score', { p: r.body.players.length && a, s: 1240, done: true });
-// everyone except "late" is done; late finishes too
-const late = key();
-const c = key();
-r = await post('join', { p: c, n: 'again' });
-// the round is not over while "late" is unfinished
-assert.equal(r.body.players.length, 4);
+r = await post('join', { p: key(), n: 'again' });
+assert.equal(r.body.players.length, 4); assert.equal(r.body.startAt, startAt);
 ok('round not reset while someone is still playing');
 
-for (const p of [c]) await post('score', { p, s: 0, done: true });
-const rLate = (await get('')).body.players.findIndex((x) => x.n === 'late');
-assert.ok(rLate >= 0);
-ok('state kept');
+await post('score', { p: b, s: 980, done: true });
+r = await post('join', { p: a, n: 'A' });
+assert.equal(r.body.startAt, null); assert.deepEqual(r.body.players.map((x) => x.n), ['A', 'late', 'again']);
+assert.equal(r.body.host, 0); assert.equal(r.body.you, 0);
+ok('round over: the host rejoins first in line, the waiting player stays, the rest rejoin themselves');
+
+r = await post('start', { p: late });
+assert.equal(r.status, 403); assert.equal(r.body.error, 'not_host');
+ok('only the host starts');
+
+r = await post('leave', { p: a });
+assert.deepEqual(r.body.players.map((x) => x.n), ['late', 'again']); assert.equal(r.body.host, 0);
+r = await post('start', { p: late });
+assert.equal(r.status, 200); assert.ok(r.body.startAt > r.body.now);
+ok('the host leaves the waiting room: the next player takes over');
+
+r = await post('join', { p: a, n: 'A' });
+r = await post('leave', { p: late, s: 42 });
+assert.equal(r.body.players[0].left, true); assert.equal(r.body.players[0].done, true); assert.equal(r.body.players[0].s, 42); assert.equal(r.body.host, 1);
+ok('leaving mid-round keeps my score and counts as done');
+
+r = await post('leave', { p: key() });
+assert.equal(r.status, 404);
+r = await post('join', { p: key(), n: 'B' });
+assert.notEqual(r.body.startAt, null);
+ok('a round is not over while someone still plays');
 
 // fill the room
 const fill = [];
@@ -104,5 +121,34 @@ const z = key();
 const after = await j('join', { p: z, n: 'next' });
 assert.equal(after.startAt, null); assert.equal(after.players.length, 1); assert.equal(after.you, 0);
 ok('a finished round resets on the next join');
+
+// out of touch: dropped between rounds (STALE is 30 s; only run with --slow)
+if (process.argv.includes('--slow')) {
+  const r3 = `${BASE}/v1/rooms/${game}/${code === '9998' ? '1001' : String(+code - 1)}`;
+  const k = (action, body) => fetch(`${r3}/${action}`, { method: 'POST', body: JSON.stringify(body) }).then((x) => x.json());
+  const h = key(), q = key();
+  await k('join', { p: h }); await k('join', { p: q });
+  for (let i = 0; i < 7; i++) { await new Promise((res) => setTimeout(res, 5000)); await fetch(`${r3}?p=${h}`); }
+  const left = await fetch(`${r3}?p=${h}`).then((x) => x.json());
+  assert.equal(left.players.length, 1); assert.equal(left.you, 0);
+  ok('a player who went quiet is dropped from the waiting room');
+}
+
+// Again while another still plays: I am back in line; whoever stays on the results screen is not in the next round
+{
+  const r4 = `${BASE}/v1/rooms/${game}/${code === '9997' ? '1002' : String(+code - 2)}`;
+  const k = (action, body) => fetch(`${r4}/${action}`, { method: 'POST', body: JSON.stringify(body) }).then((x) => x.json());
+  const h = key(), q = key(), w = key();
+  await k('join', { p: h, n: 'H' }); await k('join', { p: q, n: 'Q' }); await k('join', { p: w, n: 'W' }); await k('start', { p: h });
+  await k('score', { p: h, s: 5, done: true });
+  let v = await k('join', { p: h, n: 'H' });
+  assert.deepEqual(v.players.map((x) => x.n), ['H', 'Q', 'W']); assert.notEqual(v.startAt, null);
+  await k('score', { p: q, s: 6, done: true }); await k('score', { p: w, s: 7, done: true });
+  v = await k('start', { p: h });
+  assert.deepEqual(v.players.map((x) => x.n), ['H']);
+  ok('Again keeps me once; the next round is whoever came back');
+  v = await k('join', { p: q, n: 'Q' });
+  assert.equal(v.players[1].late, true);
+}
 
 console.log(`all ${n} passed`);

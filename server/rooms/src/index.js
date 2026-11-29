@@ -2,10 +2,17 @@
 // Design: petal-garden/docs/design/play-together-room.md. Deployed as a Cloudflare Worker on api.blucos.studio.
 //
 //   POST /v1/rooms/{game}/{code}/join   {p, n}        add or rename me (a finished or stale round resets first)
-//   POST /v1/rooms/{game}/{code}/start  {p}           startAt = now + 4 s, unless a round is running
+//   POST /v1/rooms/{game}/{code}/start  {p}           the host only: startAt = now + 4 s, unless a round is running
 //   POST /v1/rooms/{game}/{code}/score  {p, s, done}  my score so far; it only goes up within a round
-//   GET  /v1/rooms/{game}/{code}?p=                   the room, for polling
-// Every reply: { now, startAt, you, players: [{ n, s, done }] }  (you = my index, or -1)
+//   POST /v1/rooms/{game}/{code}/leave  {p, s?}       I left: out of the room, or, mid-round, done with my score so far
+//   GET  /v1/rooms/{game}/{code}?p=                   the room, for polling (it also says I am still here)
+// Every reply: { now, startAt, you, host, players: [{ n, s, done, left, late }] }  (you = my index, or -1; host = the index
+// of the player who may press Start, or -1; left = left mid-round, score kept; late = joined mid-round, not in it)
+//
+// The host is whoever opened the room (its first player). They stay the host across rounds, even after the room
+// resets; if they leave, the next player in line takes over, and while they are out of touch the next one stands in.
+// Out of touch: no call for STALE (polling counts). Between rounds such a player is dropped (a phone that closed the
+// app never says leave); mid-round they count as done, so the others' results and the next round need not wait.
 //
 // p is a random 16-character key the app makes for each match: not a device ID. Each room lives in its own
 // Durable Object and deletes itself 10 minutes after its last write. Nothing is logged.
@@ -21,6 +28,7 @@ const MAX_PLAYERS = 8;
 const NAME_MAX = 8;
 const START_DELAY = 4000;          // every phone counts 3-2-1 toward the same startAt
 const ROOM_TTL = 10 * 60 * 1000;   // a room is deleted 10 minutes after its last write
+const STALE = 30 * 1000;           // every client polls at least every 3 s while in a room
 const ORIGINS = ['capacitor://localhost', 'https://localhost', 'http://localhost', 'http://localhost:5188', 'http://localhost:5184', 'http://localhost:5180', 'http://localhost:5182', 'http://127.0.0.1:5182'];
 
 const cors = (origin) => (ORIGINS.includes(origin) ? {
@@ -41,7 +49,7 @@ export default {
     const origin = req.headers.get('Origin') || '';
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
     const url = new URL(req.url);
-    const m = url.pathname.match(/^\/v1\/rooms\/([a-z0-9]+)\/(\d{4})(?:\/(join|start|score))?\/?$/);
+    const m = url.pathname.match(/^\/v1\/rooms\/([a-z0-9]+)\/(\d{4})(?:\/(join|start|score|leave))?\/?$/);
     if (!m) return json({ error: 'not_found' }, 404, origin);
     const [, game, code, action] = m;
     if (!GAMES[game] || +code < 1000 || +code > 9999) return json({ error: 'not_found' }, 404, origin);
@@ -76,11 +84,16 @@ const okKey = (p) => typeof p === 'string' && /^[A-Za-z0-9_-]{16}$/.test(p);
 export class Room {
   constructor(ctx) {
     this.ctx = ctx;
-    this.room = null;   // { startAt, players: [{ p, n, s, done }] }
+    this.room = null;   // { startAt, hostP, players: [{ p, n, s, done, left, late, t, j }] }  t: last call, j: last join
   }
 
-  async load() {
-    if (!this.room) this.room = (await this.ctx.storage.get('room')) || { startAt: null, players: [] };
+  async load(now) {
+    if (!this.room) {
+      this.room = (await this.ctx.storage.get('room')) || { startAt: null, players: [] };
+      // after a restart nobody has been heard from yet: give everyone a fresh STALE window
+      for (const x of this.room.players) x.t = now;
+      if (this.room.hostP === undefined) this.room.hostP = this.room.players[0] ? this.room.players[0].p : null;
+    }
     return this.room;
   }
 
@@ -94,37 +107,83 @@ export class Room {
     await this.ctx.storage.deleteAll();
   }
 
+  away(x, now) { return x.left || now - x.t > STALE; }
+
+  // after a round, who is back in the waiting room for the next one: joined during it, or came back (join) since it began.
+  // Whoever is still on the results screen plays the next round only once they press Again.
+  waiting(x, now) { return !this.away(x, now) && (x.late || x.j > this.room.startAt); }
+
+  host(now) {
+    const r = this.room;
+    const h = r.players.findIndex((x) => x.p === r.hostP && !this.away(x, now));
+    return h >= 0 ? h : r.players.findIndex((x) => !this.away(x, now));
+  }
+
   view(p, now) {
     const r = this.room;
+    const running = this.running(now);
     return {
       now,
       startAt: r.startAt,
       you: r.players.findIndex((x) => x.p === p),
-      players: r.players.map(({ n, s, done }) => ({ n, s, done })),
+      host: this.host(now),
+      players: r.players.map((x) => ({ n: x.n, s: x.s, done: x.done || (running && this.away(x, now)), left: !!x.left, late: !!x.late })),
     };
   }
 
+  // the round is over: long ago, or everyone still here has finished (players who left or went quiet count as done)
   over(now, game) {
     const r = this.room;
     if (r.startAt == null) return false;
-    return now - r.startAt > GAMES[game].round || (r.players.length > 0 && r.players.every((x) => x.done));
+    return now - r.startAt > GAMES[game].round || r.players.every((x) => x.done || this.away(x, now));
+  }
+
+  running(now) { return this.room.startAt != null && !this.overNow; }
+
+  // between rounds, drop whoever left or went quiet; true when something changed
+  tidy(now) {
+    const r = this.room;
+    if (r.startAt != null && !this.overNow) return false;
+    const keep = r.players.filter((x) => !this.away(x, now));
+    if (keep.length === r.players.length) return false;
+    r.players = keep;
+    return true;
   }
 
   async fetch(req) {
     const { action, game, body } = await req.json();
     const now = Date.now();
-    const r = await this.load();
+    const r = await this.load(now);
     const p = body.p;
+    this.overNow = this.over(now, game);
+    const me0 = okKey(p) && r.players.find((x) => x.p === p);
+    if (me0 && !me0.left) me0.t = now;
     const reply = (status = 200, extra = {}) => new Response(JSON.stringify({ ...this.view(p, now), ...extra }), { status });
-    if (action === 'get') return reply();
+    if (action === 'get') {
+      if (this.tidy(now)) await this.save();
+      return reply();
+    }
     if (!okKey(p)) return reply(400, { error: 'bad_key' });
 
     if (action === 'join') {
-      if (this.over(now, game)) { r.startAt = null; r.players = []; }
+      if (this.overNow) {
+        // a new round: the results screens rejoin one by one; those already waiting (joined mid-round) stay. hostP is kept
+        r.players = r.players.filter((x) => this.waiting(x, now));
+        r.startAt = null;
+        for (const x of r.players) { x.late = false; x.done = false; x.s = 0; }
+        this.overNow = false;
+      }
+      this.tidy(now);
+      if (!r.hostP) r.hostP = p;   // a fresh room: whoever opened it
       const me = r.players.find((x) => x.p === p);
-      if (me) me.n = cleanName(body.n);
+      if (me) { me.n = cleanName(body.n); me.left = false; me.t = now; me.j = now; }
       else if (r.players.length >= MAX_PLAYERS) return reply(409, { error: 'full' });
-      else r.players.push({ p, n: cleanName(body.n), s: 0, done: false });
+      else {
+        // joining while a round runs: I watch from the waiting room and play the next one, so nobody waits for me
+        const late = r.startAt != null;
+        const x = { p, n: cleanName(body.n), s: 0, done: late, late, left: false, t: now, j: now };
+        if (p === r.hostP) r.players.unshift(x); else r.players.push(x);
+      }
       await this.save();
       return reply();
     }
@@ -132,12 +191,32 @@ export class Room {
     const me = r.players.find((x) => x.p === p);
     if (!me) return reply(404, { error: 'not_in_room' });
 
-    if (action === 'start') {
-      if (r.startAt == null || this.over(now, game)) {
-        r.startAt = now + START_DELAY;
-        for (const x of r.players) { x.s = 0; x.done = false; }
-        await this.save();
+    if (action === 'leave') {
+      if (this.running(now) && !me.late) {
+        // my score stays in this round's results; s, if sent, is my score at the moment I left
+        const s = body.s;
+        if (Number.isInteger(s) && s >= 0 && s <= GAMES[game].maxScore) me.s = Math.max(me.s, s);
+        me.left = true;
+        me.done = true;
       }
+      else r.players = r.players.filter((x) => x !== me);
+      if (r.hostP === p) {
+        const next = r.players.find((x) => !this.away(x, now));
+        r.hostP = next ? next.p : null;
+      }
+      await this.save();
+      return reply();
+    }
+
+    if (action === 'start') {
+      if (r.startAt != null && !this.overNow) return reply();   // already running: everyone joins that one
+      if (r.players.indexOf(me) !== this.host(now)) return reply(403, { error: 'not_host' });
+      r.players = r.players.filter((x) => (r.startAt == null ? !this.away(x, now) : this.waiting(x, now)));
+      if (r.players.indexOf(me) < 0) r.players.unshift(me);   // the host pressing Start is in, of course
+      r.startAt = now + START_DELAY;
+      this.overNow = false;
+      for (const x of r.players) { x.s = 0; x.done = false; x.late = false; }
+      await this.save();
       return reply();
     }
 
