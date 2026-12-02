@@ -12,6 +12,15 @@
   ],
   "shorts": [
     {
+      "id": "kBDNBe2uiHM",
+      "lang": "en",
+      "title": {
+        "en": "From $1 to a rocket"
+      },
+      "game": "evolution2048",
+      "poster": "assets/shorts/kBDNBe2uiHM.jpg"
+    },
+    {
       "id": "9NQH6-JaIW8",
       "lang": "en",
       "title": {
@@ -210,6 +219,7 @@
     "mfjNFLp_V5o",
     "Q0ffxUKopCA",
     "gByFY1tPsP0",
-    "9NQH6-JaIW8"
+    "9NQH6-JaIW8",
+    "kBDNBe2uiHM"
   ]
 }
