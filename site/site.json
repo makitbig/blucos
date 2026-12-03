@@ -12,6 +12,15 @@
   ],
   "shorts": [
     {
+      "id": "nrLtnlmmD8I",
+      "lang": "en",
+      "title": {
+        "en": "From quartz to diamond"
+      },
+      "game": "evolution2048",
+      "poster": "assets/shorts/nrLtnlmmD8I.jpg"
+    },
+    {
       "id": "kBDNBe2uiHM",
       "lang": "en",
       "title": {
@@ -220,6 +229,7 @@
     "Q0ffxUKopCA",
     "gByFY1tPsP0",
     "9NQH6-JaIW8",
-    "kBDNBe2uiHM"
+    "kBDNBe2uiHM",
+    "nrLtnlmmD8I"
   ]
 }
