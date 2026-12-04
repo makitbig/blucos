@@ -10,9 +10,18 @@ routes = [{ pattern = "api.blucos.studio", custom_domain = true }]
 name = "ROOMS"
 class_name = "Room"
 
+# One Durable Object per game and date for the Daily Challenge standing (src/daily/board.js)
+[[durable_objects.bindings]]
+name = "DAILY"
+class_name = "DailyBoard"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Room"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["DailyBoard"]
 
 # Per IP: 80 calls per 10 seconds. Several phones on one home Wi-Fi share an IP (8 players polling every 1.5 s is
 # about 55 per 10 s), so this is looser than one phone needs and still stops a runaway client.

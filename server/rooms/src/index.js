@@ -16,6 +16,11 @@
 //
 // p is a random 16-character key the app makes for each match: not a device ID. Each room lives in its own
 // Durable Object and deletes itself 10 minutes after its last write. Nothing is logged.
+//
+// The same server also answers /v1/daily/{game}/{date}: where a Daily Challenge score stands that day (src/daily/board.js).
+
+import { DAILY, DailyBoard, dateOpen } from './daily/board.js';
+export { DailyBoard };
 
 // A new game is added here. round: a round started longer ago than this is over (a phone that slept never says done).
 const GAMES = {
@@ -49,6 +54,7 @@ export default {
     const origin = req.headers.get('Origin') || '';
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
     const url = new URL(req.url);
+    if (url.pathname.startsWith('/v1/daily/')) return daily(req, env, url, origin);
     const m = url.pathname.match(/^\/v1\/rooms\/([a-z0-9]+)\/(\d{4})(?:\/(join|start|score|leave))?\/?$/);
     if (!m) return json({ error: 'not_found' }, 404, origin);
     const [, game, code, action] = m;
@@ -77,6 +83,30 @@ export default {
     return json(out, res.status, origin);
   },
 };
+
+// /v1/daily/{game}/{date}: POST my finished Daily, GET ?s= where a score stands (src/daily/board.js)
+async function daily(req, env, url, origin) {
+  const m = url.pathname.match(/^\/v1\/daily\/([a-z0-9]+)\/(\d{4}-\d{2}-\d{2})\/?$/);
+  if (!m || !DAILY[m[1]]) return json({ error: 'not_found' }, 404, origin);
+  const [, game, date] = m;
+  if (!['GET', 'POST'].includes(req.method)) return json({ error: 'method' }, 405, origin);
+  if (!dateOpen(date, Date.now())) return json({ error: 'closed' }, 410, origin);
+  if (env.RL) {
+    const { success } = await env.RL.limit({ key: req.headers.get('CF-Connecting-IP') || '' });
+    if (!success) return json({ error: 'slow_down' }, 429, origin);
+  }
+  let body = {};
+  if (req.method === 'POST') {
+    const text = await req.text();
+    if (text.length > 60000) return json({ error: 'too_big' }, 413, origin);
+    try { body = JSON.parse(text); } catch { return json({ error: 'bad_json' }, 400, origin); }
+    if (!body || typeof body !== 'object') return json({ error: 'bad_json' }, 400, origin);
+  }
+  const s = Number(url.searchParams.get('s'));
+  const stub = env.DAILY.get(env.DAILY.idFromName(`${game}:${date}`));
+  const res = await stub.fetch('https://daily/', { method: 'POST', body: JSON.stringify({ game, date, method: req.method, body, s }) });
+  return json(await res.json(), res.status, origin);
+}
 
 const cleanName = (n) => Array.from(String(n ?? '').replace(/[\u0000-\u001f\u007f-\u009f<>]/g, '').trim()).slice(0, NAME_MAX).join('');
 const okKey = (p) => typeof p === 'string' && /^[A-Za-z0-9_-]{16}$/.test(p);
