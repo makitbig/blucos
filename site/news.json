@@ -2,6 +2,29 @@
   "_comment": "News posts, newest first. Each post: id (used as the anchor), date (YYYY-MM-DD), optional game (shows its store buttons and a link to its page), title and paragraphs per language.",
   "posts": [
     {
+      "id": "starfall-play",
+      "date": "2026-12-05",
+      "game": "starfall",
+      "title": {
+        "en": "Our third game, Starfall, is on Google Play",
+        "ko": "세 번째 게임 별빛 낙하가 Google Play에 나왔어요"
+      },
+      "paras": {
+        "en": [
+          "On December 5, 2026, Starfall: Star Match Puzzle arrived on Google Play. It is our third game, and our second on Android.",
+          "Stars fall three at a time. Move them, change their order and drop them. Line up three or more of the same colour and they vanish, and the stars above fall into chains. Clear the stars a stage asks for and a real star lights up in the sky.",
+          "Every colour is the star's real colour, set by how hot it is: blue stars are the hottest, red stars the coolest. Light up enough stars and you complete real constellations, each with a short fact. Star positions, brightness and colours come from the Yale Bright Star Catalogue.",
+          "The App Store version is on its way. If you spot a wrong star fact or have an idea, email us. We read every message."
+        ],
+        "ko": [
+          "2026년 12월 5일, 별빛 낙하: 별자리 퍼즐이 Google Play에 올라갔어요. Blucos의 세 번째 게임이자, Android로 나온 두 번째 게임이에요.",
+          "별이 세 개씩 떨어져요. 좌우로 옮기고, 순서를 바꾸고, 내려놓으세요. 같은 색 별이 셋 이상 이어지면 사라지고, 위의 별이 떨어지며 연쇄가 일어나요. 스테이지가 요구하는 별을 지우면 하늘의 진짜 별 하나가 밝혀져요.",
+          "별 색깔은 모두 그 별의 진짜 색이에요. 별의 색은 표면 온도로 정해져서, 파란 별이 가장 뜨겁고 붉은 별이 가장 차가워요. 별을 밝혀 나가면 진짜 별자리가 완성되고, 별자리마다 짧은 이야기도 열려요. 별의 위치, 밝기, 색은 예일 밝은 별 목록을 따랐어요.",
+          "App Store 버전도 곧 나와요. 틀린 별 정보가 보이거나 바라는 점이 있으면 메일로 알려 주세요. 하나하나 읽어요."
+        ]
+      }
+    },
+    {
       "id": "evolution2048-play",
       "date": "2026-11-28",
       "game": "evolution2048",
