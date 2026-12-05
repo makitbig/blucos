@@ -25,13 +25,13 @@
       <div class="dochead">
         <img src="../../icons/evolution2048.png" alt="" width="64" height="64">
         <h1>Privacy Policy</h1>
-    <p>Evolution 2048 · Effective November 1, 2026 · Updated November 15, 2026</p>
+    <p>Evolution 2048 · Effective November 1, 2026 · Updated December 4, 2026</p>
     <nav class="lang"><a href="privacy-ko.html">한국어</a></nav>
       </div>
       <section>
       <h2>The short version</h2>
       <ul>
-        <li>We have no servers and no accounts. Your games, themes and photos stay on your device.</li>
+        <li>No accounts. Your games, themes and photos stay on your device. Only when you play together, or finish the Daily Challenge, does a score pass through our server, with no name of yours unless you type one for playing together; it is deleted within minutes (playing together) or days (the Daily).</li>
         <li>Ads in the free version are served by Google AdMob, which may use device identifiers.</li>
         <li>We use Google Firebase to count how the game is played (for example, which stage a game reached) and to receive crash reports. It never includes your photos, theme names or anything you type.</li>
         <li>Purchases are handled entirely by Apple or Google. We never see your payment details.</li>
@@ -44,7 +44,14 @@
     </section>
 
     <section>
-      <h2>2. Analytics and crash reports</h2>
+      <h2>2. Playing together and the Daily Challenge standing</h2>
+      <p>When you play together with people next to you (Play together), everyone's score is shown at the top of the board during the race, and the ranking at the end. To do that, the app sends our server at api.blucos.studio (run on Cloudflare) the room number, a random key made for this match, your score and the name you typed, if any. The key is not a device ID and is not linked to you. A room is deleted 10 minutes after its last update.</p>
+      <p>When you finish the Daily Challenge, the app shows where your score stands among everyone's that day (for example, "top 12%"). To do that, it sends our server the date, the moves you made in that game and a random key made for that day only. The server plays the same board again from the moves to check the score, and keeps only the score, the key and a fingerprint of the moves, so the same game counts once. No name, device ID or account is sent, and the key cannot be linked to other days. Each date's scores are deleted four days after that date.</p>
+      <p>We keep no device IDs, no accounts and no request logs. Without an internet connection, nothing is sent: you play on your own and the standing is not shown. Challenges you send to friends far away do not use our server: the challenge number and your result travel in the link you share.</p>
+    </section>
+
+    <section>
+      <h2>3. Analytics and crash reports</h2>
       <p>To learn which parts of the game people enjoy and to fix problems, the app uses Google Firebase Analytics and Firebase Crashlytics. They receive:</p>
       <ul>
         <li>gameplay events, such as starting a game, the stage and score a game reached, level-ups, items used, choosing to watch a rewarded video, and sharing a finished board;</li>
@@ -55,7 +62,7 @@
     </section>
 
     <section>
-      <h2>3. Advertising</h2>
+      <h2>4. Advertising</h2>
       <p>The free version shows a small banner and, only when you choose to watch one, rewarded videos from Google AdMob. There are no ads between games. To show and measure ads, AdMob may collect:</p>
       <ul>
         <li>device identifiers, such as the advertising identifier (IDFA on iOS, advertising ID on Android), if you allow it;</li>
@@ -68,27 +75,27 @@
     </section>
 
     <section>
-      <h2>4. Purchases</h2>
-      <p>Pro is a one-time in-app purchase processed by the Apple App Store or Google Play. The app checks on your device whether Pro has been purchased; we have no server and never receive your name, Apple or Google account, payment card or billing details. Refunds are handled by Apple or Google.</p>
+      <h2>5. Purchases</h2>
+      <p>Pro is a one-time in-app purchase processed by the Apple App Store or Google Play. The app checks on your device whether Pro has been purchased; we never receive your name, Apple or Google account, payment card or billing details. Refunds are handled by Apple or Google.</p>
     </section>
 
     <section>
-      <h2>5. The list of other Blucos games</h2>
+      <h2>6. The list of other Blucos games</h2>
       <p>To keep the "More games from Blucos" list in the menu up to date, the app downloads a small public file (the names, pictures and store links of our games) from GitHub Pages once per launch. Nothing about you or your play is sent with it; like any website, GitHub receives your IP address to deliver the file.</p>
     </section>
 
     <section>
-      <h2>6. Email</h2>
+      <h2>7. Email</h2>
       <p>If you email us, we use your address and message only to reply, and delete them when the conversation is over.</p>
     </section>
 
     <section>
-      <h2>7. Children</h2>
+      <h2>8. Children</h2>
       <p>Evolution 2048 is a general-audience game and is not directed at children under 13. We do not knowingly collect personal information from children. If you believe a child has contacted us, email us and we will delete the information.</p>
     </section>
 
     <section>
-      <h2>8. Your choices</h2>
+      <h2>9. Your choices</h2>
       <ul>
         <li>Turn tracking off at any time in your device's privacy settings (iOS: Settings › Privacy &amp; Security › Tracking).</li>
         <li>In the EEA, UK and Switzerland, review your ad choices from Menu › Ad privacy.</li>
@@ -98,7 +105,7 @@
     </section>
 
     <section>
-      <h2>9. Changes and contact</h2>
+      <h2>10. Changes and contact</h2>
       <p>We will post any changes to this policy on this page and update the date above.</p>
       <p>Blucos · <a href="mailto:privacy@blucos.studio">privacy@blucos.studio</a></p>
     </section>

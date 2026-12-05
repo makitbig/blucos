@@ -52,6 +52,8 @@ pages of each game's own site). Edit those, run the script, commit the generated
   `games/<id>/` (index.html, ko.html, ...), privacy `games/<id>/privacy.html` (privacy-ko.html, ...). This is
   the one source now: the old `makitbig.github.io/<game>/` pages only redirect here (Evolution 2048's
   `uploader-*.html` stay there for the YouTube uploader). Store support and privacy URLs point here.
+  Never edit `games/<id>/*.html` by hand: the Shorts bot runs `build-site.py` every 6 hours and writes them
+  again from `site/docs`. That undid the December 3 and 4 privacy updates (fixed December 5).
 - Story and For parents pages: `site/pages/story.json` and `site/pages/parents.json` (headline, sections of
   paragraphs, per language). The story stays general on purpose: a child who loves to draw and their dad,
   no name, age, school or photo. News: `site/news.json`, newest first; the home page shows the latest.
