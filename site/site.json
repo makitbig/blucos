@@ -12,6 +12,15 @@
   ],
   "shorts": [
     {
+      "id": "_zl27cwLtPE",
+      "lang": "en",
+      "title": {
+        "en": "Every level is a real star"
+      },
+      "game": "starfall",
+      "poster": "assets/shorts/_zl27cwLtPE.jpg"
+    },
+    {
       "id": "nrLtnlmmD8I",
       "lang": "en",
       "title": {
@@ -230,6 +239,7 @@
     "gByFY1tPsP0",
     "9NQH6-JaIW8",
     "kBDNBe2uiHM",
-    "nrLtnlmmD8I"
+    "nrLtnlmmD8I",
+    "_zl27cwLtPE"
   ]
 }
