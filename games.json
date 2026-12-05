@@ -115,7 +115,7 @@
       },
       "icon": "icons/starfall.png",
       "ios": "",
-      "android": "",
+      "android": "https://play.google.com/store/apps/details?id=com.blucos.starfall",
       "site": "https://blucos.studio/games/starfall/",
       "tagline": {
         "en": "Match falling stars and light up real constellations",
