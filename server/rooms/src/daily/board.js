@@ -3,12 +3,14 @@
 //   POST /v1/daily/{game}/{date}   {p, m}   my finished Daily: p a random 16-character key the app makes for that day
 //                                           only, m the moves. The server plays the board again from the moves and
 //                                           counts the score it gets; a score that does not come out is refused.
+//                                           The app can play the day's board again: a later game with the same key
+//                                           counts only if it scores higher (my best of the day).
 //   GET  /v1/daily/{game}/{date}?s=        where score s stands now (nothing is stored)
 // Reply: { n, rank, top, bins, edges, you }
 //   n everyone counted for that date, rank 1 + how many scored higher, top = ceil(100 * rank / n) (the "top 12%"),
 //   bins how many fall between each pair of edges (the last bin is open-ended), you { s, g } the score counted (POST).
 //
-// What is kept: per date, the score, the key and a hash of the moves (so the same game counts once). No name,
+// What is kept: per date, my best score, the key and a hash of its moves (so the same game counts once). No name,
 // no device ID, no IP address. Each date is its own Durable Object and deletes itself at 00:00 UTC two days after
 // the date ends everywhere (the date first starts at UTC+14 and last ends at UTC-12).
 
@@ -70,11 +72,19 @@ export class DailyBoard {
       return reply(200, this.stats(game, s));
     }
     if (!okKey(body.p)) return reply(400, { error: 'bad_key' });
-    const mine = this.sql.exec('SELECT s, g FROM scores WHERE p = ?', body.p).toArray()[0];
-    if (mine) return reply(200, { ...this.stats(game, mine.s), you: mine });   // sent again (a retry): counted once
     const got = DAILY[game].replay(date, body.m);
     if (typeof got === 'string') return reply(422, { error: got });
     const h = await sha(body.m);
+    const mine = this.sql.exec('SELECT s, g FROM scores WHERE p = ?', body.p).toArray()[0];
+    if (mine) {
+      // the same game sent again counts once; a new game of the day replaces mine only when it scores higher.
+      // A game someone else already sent (same moves hash) is not taken over.
+      if (got.s > mine.s && !this.sql.exec('SELECT 1 FROM scores WHERE h = ?', h).toArray().length) {
+        this.sql.exec('UPDATE scores SET h = ?, s = ?, g = ? WHERE p = ?', h, got.s, got.g, body.p);
+        return reply(200, { ...this.stats(game, got.s), you: got });
+      }
+      return reply(200, { ...this.stats(game, mine.s), you: mine });
+    }
     this.sql.exec('INSERT OR IGNORE INTO scores (p, h, s, g) VALUES (?, ?, ?, ?)', body.p, h, got.s, got.g);
     return reply(200, { ...this.stats(game, got.s), you: got });
   }

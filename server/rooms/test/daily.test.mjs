@@ -46,6 +46,20 @@ r = await post({ p: key(), m: h.m });
 assert.equal(r.body.n, n0 + 1);
 ok('the same key or the same game counts once');
 
+// playing the day's board again with the same key: only a higher score replaces mine
+const q = key();
+const games = [randomGame(today), randomGame(today), randomGame(today, 0.9)].sort((x, y) => x.s - y.s);
+r = await post({ p: q, m: games[1].m });
+assert.deepEqual(r.body.you, { s: games[1].s, g: games[1].g });
+const n1 = r.body.n;
+r = await post({ p: q, m: games[0].m });
+assert.equal(r.body.you.s, games[1].s); assert.equal(r.body.n, n1);
+r = await post({ p: q, m: games[2].m });
+assert.equal(r.body.you.s, games[2].s); assert.equal(r.body.n, n1);
+r = await post({ p: q, m: h.m });
+assert.equal(r.body.you.s, games[2].s);
+ok(`the same key again: the best game counts (${games.map((x) => x.s).join(' < ')}), still one player`);
+
 r = await post({ p: key(), m: h.m.slice(0, -5) });
 assert.equal(r.status, 422); assert.equal(r.body.error, 'not_over');
 const i = h.m.length - 3, swap = { U: 'D', D: 'U', L: 'R', R: 'L' };
@@ -67,7 +81,7 @@ ok('an old or impossible date, or an unknown game, is refused');
 
 const res = await fetch(`${url}?s=${g.s}`);
 const st = await res.json();
-assert.equal(st.n, n0 + 1); assert.ok(st.rank >= 1 && st.top >= 1 && st.top <= 100);
+assert.equal(st.n, n0 + 2); assert.ok(st.rank >= 1 && st.top >= 1 && st.top <= 100);
 assert.equal(st.bins.reduce((a, b) => a + b, 0), st.n); assert.equal(st.bins.length, st.edges.length);
 ok(`GET ?s= says where a score stands (rank ${st.rank} of ${st.n}, top ${st.top}%)`);
 
