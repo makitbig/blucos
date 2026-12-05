@@ -13,10 +13,13 @@
 // the date ends everywhere (the date first starts at UTC+14 and last ends at UTC-12).
 
 import { replay as evolution2048 } from './evolution2048.js';
+import { replay as fossildig, toScore as fossilScore } from './fossildig.js';
 
 // A new game's Daily is added here: replay(date, moves) -> { s, g } | 'error', and the score edges for the bars
 export const DAILY = {
   evolution2048: { replay: evolution2048, edges: [0, 1000, 2000, 3000, 4000, 6000, 8000, 12000, 16000, 24000, 32000] },
+  // Fossil Dig ranks a time: s = 1,000,000 - ms, so the edges are times from slow to fast (5:00 or more ... 0:20 or less)
+  fossildig: { replay: fossildig, edges: [0, ...[300, 180, 120, 90, 60, 45, 30, 20].map((sec) => fossilScore(sec * 1000))] },
 };
 
 const DAY = 24 * 60 * 60 * 1000;
