@@ -19,6 +19,15 @@
 //                                     dismiss() hides the notice until the next version. Show it as a small, quiet
 //                                     notice on the title or menu screen only: never a pop-up, never during play.
 //                                     Nothing extra is sent: it uses the same games.json fetch.
+//                                     On Android with @capawesome/capacitor-app-update installed, Google Play itself says whether
+//                                     this install has an update (testers see their test track's), so "latest" is not needed there.
+//                                     notice.update({ onReady }) then updates inside the game: Play asks once, downloads in the
+//                                     background while the player keeps playing, and onReady(ready) is called when it is in;
+//                                     show ready.text / ready.button on the notice, and ready.restart() restarts into the new
+//                                     version (title or menu screen only). If the player never taps it, it installs the next time
+//                                     the game goes to the background. Without the plugin (and always on iOS), update() opens
+//                                     the store page. notice.ready is true when a download from an earlier launch is waiting:
+//                                     its text/button already say "restart", and update() restarts.
 //   BlucosGames.houseBanner(selfId, lang, opts) -> an element for the banner-ad slot, or null: our other games, one at
 //                                     a time, for when the ad doesn't come (offline, airplane mode, no fill). Put it in
 //                                     the slot when the ad fails to load and take it out when an ad shows. Never for
@@ -89,6 +98,12 @@ window.BlucosGames = (() => {
     es: ['Hay una nueva versión', 'Actualizar'], pt: ['Há uma nova versão', 'Atualizar'], fr: ['Une nouvelle version est disponible', 'Mettre à jour'],
     de: ['Eine neue Version ist da', 'Aktualisieren'], it: ['È uscita una nuova versione', 'Aggiorna'],
   };
+  const READY_TEXT = {
+    en: ['The update is ready', 'Restart'], ko: ['업데이트 준비가 끝났어요', '다시 시작'],
+    ja: ['アップデートの準備ができました', '再起動'], 'zh-Hans': ['更新已准备好', '重新启动'], 'zh-Hant': ['更新已準備好', '重新啟動'],
+    es: ['La actualización está lista', 'Reiniciar'], pt: ['A atualização está pronta', 'Reiniciar'], fr: ['La mise à jour est prête', 'Redémarrer'],
+    de: ['Das Update ist bereit', 'Neu starten'], it: ["L'aggiornamento è pronto", 'Riavvia'],
+  };
   const UPDATE_KEY = 'blucos.update.dismissed';
   const newer = (a, b) => { // is version a newer than b? ("1.10.0" > "1.9.2")
     const x = String(a).split('.').map((n) => parseInt(n, 10) || 0), y = String(b).split('.').map((n) => parseInt(n, 10) || 0);
@@ -102,19 +117,79 @@ window.BlucosGames = (() => {
     } catch (e) { /* no plugin: fall back */ }
     return window.APP_VERSION || '';
   }
+  // Android in-app update through Google Play (@capawesome/capacitor-app-update), if the game has the plugin
+  const AVAILABLE = 2, DOWNLOADED = 11; // AppUpdateAvailability.UPDATE_AVAILABLE, FlexibleUpdateInstallStatus.DOWNLOADED
+  const playUpdater = () => (platform() === 'android' && window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.AppUpdate) || null;
+  async function playInfo() {
+    const AU = playUpdater();
+    if (!AU) return null;
+    try { return await AU.getAppUpdateInfo(); } catch (e) { return null; /* not installed from Play, offline: fall back */ }
+  }
+  let installOnPause = false;
+  function readyNotice(lang) {
+    const AU = playUpdater();
+    const [text, button] = pick(READY_TEXT, lang) || READY_TEXT.en;
+    if (!installOnPause) { // never tapped: install quietly the next time the game goes to the background
+      installOnPause = true;
+      const App = Capacitor.Plugins.App;
+      if (App && App.addListener) App.addListener('pause', () => { AU.completeFlexibleUpdate().catch(() => {}); });
+    }
+    return { text, button, restart: () => AU.completeFlexibleUpdate().catch(() => {}) };
+  }
+  function openStore(store) {
+    const AU = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.AppUpdate;
+    if (AU && platform() === 'android') return AU.openAppStore().catch(() => window.open(store, '_system'));
+    window.open(store, '_system');
+    return Promise.resolve();
+  }
+  function notice(version, store, lang, info) {
+    const [text, button] = pick(UPDATE_TEXT, lang) || UPDATE_TEXT.en;
+    const n = { version, link: store, text, button, ready: false,
+      dismiss() { try { localStorage.setItem(UPDATE_KEY, version); } catch (e) { /* shows again next launch */ } },
+      async update(opts = {}) {
+        const AU = playUpdater();
+        if (!AU || !info) return openStore(store);
+        try {
+          if (info.flexibleUpdateAllowed) {
+            const h = await AU.addListener('onFlexibleUpdateStateChange', (st) => {
+              if (st.installStatus !== DOWNLOADED) return;
+              h.remove();
+              const r = readyNotice(lang);
+              if (opts.onReady) opts.onReady(r);
+            });
+            const res = await AU.startFlexibleUpdate();
+            if (res && res.code !== 0) h.remove(); // declined in Play's dialog, or not allowed: the notice stays
+            return;
+          }
+          if (info.immediateUpdateAllowed) { await AU.performImmediateUpdate(); return; }
+        } catch (e) { /* fall through to the store */ }
+        return openStore(store);
+      } };
+    if (info && info.installStatus === DOWNLOADED) { // downloaded on an earlier launch, waiting for a restart
+      const r = readyNotice(lang);
+      Object.assign(n, { text: r.text, button: r.button, ready: true, update: async () => r.restart() });
+    }
+    return n;
+  }
   async function checkUpdate(selfId, lang) {
     const p = platform();
     if (p !== 'ios' && p !== 'android') return null;
     await refresh();
     const g = data.games.find((x) => x.id === selfId);
+    const store = (g && link(g)) || '';
+    const info = await playInfo();
+    if (info && (info.updateAvailability === AVAILABLE || info.installStatus === DOWNLOADED)) {
+      const version = 'android-' + (info.availableVersionCode || info.currentVersionCode || '');
+      const n = notice(version, store, lang, info);
+      if (!n.ready) { try { if (localStorage.getItem(UPDATE_KEY) === version) return null; } catch (e) { /* show it */ } }
+      return n;
+    }
+    if (info && info.updateAvailability === 1) return null; // Play says this install is up to date
     const latest = g && g.latest && g.latest[p];
-    const store = g && link(g);
     const current = await runningVersion();
     if (!latest || !store || !current || !newer(latest, current)) return null;
     try { if (localStorage.getItem(UPDATE_KEY) === latest) return null; } catch (e) { /* show it */ }
-    const [text, button] = pick(UPDATE_TEXT, lang) || UPDATE_TEXT.en;
-    return { version: latest, link: store, text, button,
-      dismiss() { try { localStorage.setItem(UPDATE_KEY, latest); } catch (e) { /* shows again next launch */ } } };
+    return notice(latest, store, lang, null);
   }
 
   // house banner: our other games in the banner-ad slot when no ad comes

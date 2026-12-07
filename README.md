@@ -29,6 +29,22 @@ on the store page; Play: after the rollout reaches production). Push, and every 
 sees it on its next launch. No extra request: it rides on the same `games.json` fetch. Check a live iOS version with
 `curl -s "https://itunes.apple.com/lookup?id=<app id>&country=kr"`.
 
+**Android: update inside the game (2026-12-07).** Many players turn Play's auto-update off, so on Android the notice
+can update the game itself. Add the plugin (`npm i @capawesome/capacitor-app-update@^8 && npx cap sync android`; no
+other setup). Then Google Play, not `games.json`, says whether this install has an update (testers see their test
+track's), and `notice.update({ onReady })` runs Play's in-app update: Play asks once, downloads while the player keeps
+playing, `onReady(ready)` fires when it is in (show `ready.text` / `ready.button`, `ready.restart()` restarts into the
+new version, title or menu screen only); untapped, it installs when the game next goes to the background. On a later
+launch with a download waiting, `notice.ready` is true and its words already say "restart". iOS, and Android without
+the plugin, keep the `games.json` "latest" check, and `update()` opens the store page. Test it with internal app
+sharing (an older build installed from Play, then a newer one uploaded); a build installed from a computer is never
+updated by Play.
+
+    BlucosGames.checkUpdate('starfall', lang).then((n) => {
+      if (!n) return;
+      showNotice(n.text, n.button, () => n.update({ onReady: (r) => showNotice(r.text, r.button, r.restart) }), n.dismiss);
+    });
+
 ## Share cards
 
 `tools/blucos-share.js` is the frame every game puts around a card picture shared to social media: outer frame,
