@@ -3,14 +3,14 @@
 <!-- desc:  -->
 <header>
     <h1>Privacy Policy</h1>
-    <p>Starfall: Star Match Puzzle · Effective November 14, 2026 · Updated November 29, 2026</p>
+    <p>Starfall: Star Match Puzzle · Effective November 14, 2026 · Updated December 7, 2026</p>
     <nav class="lang"><a href="privacy-ko.html">한국어</a></nav>
 </header>
 <main>
     <section>
       <h2>The short version</h2>
       <ul>
-        <li>No accounts. Your stars and progress stay on your device. Only when you play side by side do your score and name pass briefly through our server, and they are deleted within 10 minutes.</li>
+        <li>No accounts. Your stars and progress stay on your device. Only when you play side by side do your score and name pass briefly through our server, and they are deleted within 10 minutes. After a Classic game, your score is sent with a random key, without a name, to show where it stands today and this month.</li>
         <li>Ads in the free version are served by Google AdMob, which may use device identifiers.</li>
         <li>We do not run our own analytics.</li>
         <li>Purchases are handled entirely by Apple or Google. We never see your payment details.</li>
@@ -25,6 +25,7 @@
     <section>
       <h2>2. Playing side by side</h2>
       <p>When you play together with people next to you (Play together, side by side), everyone's score and place are shown beside the board during the match, and the ranking at the end. To do that, the app sends our server at api.blucos.studio (run on Cloudflare) the match number, a random key made new for each match, your score and the name you typed, if any. The key is not a device ID and is not linked to you. A room is deleted 10 minutes after its last update; we keep no device IDs, no accounts and no request logs. Without an internet connection, each person plays on their own and nothing is sent. Challenges you send to friends far away do not use our server.</p>
+      <p>After a Classic game, the app shows where your score stands among everyone's today and this month (for example, "12th of 340"). Only your own place is shown: no names and no list of players. To do that, it sends our server the score, the number of stars cleared, the level reached, and a random key made for that day (and another for that month) only. The server checks that the numbers fit together and keeps only the best score sent under each key. No name, device ID or account is sent, and the keys cannot be linked to other days or months. A day's scores are deleted four days after that date, and a month's three days after the month ends. Without an internet connection, nothing is sent and the standing is not shown.</p>
     </section>
 
     <section>
