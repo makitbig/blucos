@@ -13,28 +13,42 @@
 // What is kept: per date, my best score, the key and a hash of its moves (so the same game counts once). No name,
 // no device ID, no IP address. Each date is its own Durable Object and deletes itself at 00:00 UTC two days after
 // the date ends everywhere (the date first starts at UTC+14 and last ends at UTC-12).
+//
+// Best-score boards (best: true, Starfall's Classic): no moves to play again. The app sends its numbers {p, s, ...}
+// after every game and check(body) -> { s, g } | 'error' tests them; p is the app's random key for that day (or that
+// month) only, and the board keeps the best score sent under it. With months: true a board also takes a month,
+// /v1/daily/{game}/{YYYY-MM}, which deletes itself three days after the month ends (UTC).
 
 import { replay as evolution2048 } from './evolution2048.js';
 import { replay as fossildig, toScore as fossilScore } from './fossildig.js';
+import { check as starfall } from './starfall.js';
 
 // A new game's Daily is added here: replay(date, moves) -> { s, g } | 'error', and the score edges for the bars
 export const DAILY = {
   evolution2048: { replay: evolution2048, edges: [0, 1000, 2000, 3000, 4000, 6000, 8000, 12000, 16000, 24000, 32000] },
   // Fossil Dig ranks a time: s = 1,000,000 - ms, so the edges are times from slow to fast (5:00 or more ... 0:20 or less)
   fossildig: { replay: fossildig, edges: [0, ...[300, 180, 120, 90, 60, 45, 30, 20].map((sec) => fossilScore(sec * 1000))] },
+  starfall: { check: starfall, best: true, months: true, edges: [0, 500, 1000, 2000, 3000, 5000, 7500, 10000, 15000, 20000, 30000, 50000] },
 };
 
 const DAY = 24 * 60 * 60 * 1000;
 const okKey = (p) => typeof p === 'string' && /^[A-Za-z0-9_-]{16}$/.test(p);
 
-// When a date's board can be sent: from its start at UTC+14 until a day after its end at UTC-12
-// (a game started late in the evening can be finished after midnight)
-export function dateOpen(date, now) {
-  const d0 = Date.parse(date + 'T00:00:00Z');
-  if (Number.isNaN(d0) || new Date(d0).toISOString().slice(0, 10) !== date) return false;
-  return now >= d0 - 14 * 60 * 60 * 1000 && now < d0 + 2 * DAY + 12 * 60 * 60 * 1000;
+// A date's (or month's) first and last moment in UTC: [start, end), or null for an impossible one
+function span(date) {
+  const month = date.length === 7, d0 = Date.parse(date + (month ? '-01' : '') + 'T00:00:00Z');
+  if (Number.isNaN(d0) || new Date(d0).toISOString().slice(0, date.length) !== date) return null;
+  const end = new Date(d0);
+  if (month) end.setUTCMonth(end.getUTCMonth() + 1); else end.setUTCDate(end.getUTCDate() + 1);
+  return [d0, end.getTime()];
 }
-const deleteAt = (date) => Date.parse(date + 'T00:00:00Z') + 4 * DAY;
+// When a date's board can be sent: from its start at UTC+14 until a day after its end at UTC-12
+// (a game started late in the evening can be finished after midnight). A month: the same around its first and last day.
+export function dateOpen(date, now) {
+  const sp = span(date);
+  return !!sp && now >= sp[0] - 14 * 60 * 60 * 1000 && now < sp[1] + DAY + 12 * 60 * 60 * 1000;
+}
+const deleteAt = (date) => span(date)[1] + 3 * DAY;
 
 async function sha(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -72,6 +86,7 @@ export class DailyBoard {
       return reply(200, this.stats(game, s));
     }
     if (!okKey(body.p)) return reply(400, { error: 'bad_key' });
+    if (DAILY[game].best) return this.best(game, body, reply);
     const got = DAILY[game].replay(date, body.m);
     if (typeof got === 'string') return reply(422, { error: got });
     const h = await sha(body.m);
@@ -87,6 +102,17 @@ export class DailyBoard {
     }
     this.sql.exec('INSERT OR IGNORE INTO scores (p, h, s, g) VALUES (?, ?, ?, ?)', body.p, h, got.s, got.g);
     return reply(200, { ...this.stats(game, got.s), you: got });
+  }
+
+  // A best-score board: the key's best so far, raised when this game beat it
+  best(game, body, reply) {
+    const got = DAILY[game].check(body);
+    if (typeof got === 'string') return reply(422, { error: got });
+    const mine = this.sql.exec('SELECT s, g FROM scores WHERE p = ?', body.p).toArray()[0];
+    if (!mine) this.sql.exec('INSERT INTO scores (p, h, s, g) VALUES (?, NULL, ?, ?)', body.p, got.s, got.g);
+    else if (got.s > mine.s) this.sql.exec('UPDATE scores SET s = ?, g = ? WHERE p = ?', got.s, got.g, body.p);
+    const you = mine && mine.s >= got.s ? mine : got;
+    return reply(200, { ...this.stats(game, you.s), you });
   }
 
   async alarm() {

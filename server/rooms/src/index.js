@@ -84,10 +84,11 @@ export default {
   },
 };
 
-// /v1/daily/{game}/{date}: POST my finished Daily, GET ?s= where a score stands (src/daily/board.js)
+// /v1/daily/{game}/{date}: POST my finished Daily, GET ?s= where a score stands (src/daily/board.js).
+// A game with months: true also has /v1/daily/{game}/{YYYY-MM}.
 async function daily(req, env, url, origin) {
-  const m = url.pathname.match(/^\/v1\/daily\/([a-z0-9]+)\/(\d{4}-\d{2}-\d{2})\/?$/);
-  if (!m || !DAILY[m[1]]) return json({ error: 'not_found' }, 404, origin);
+  const m = url.pathname.match(/^\/v1\/daily\/([a-z0-9]+)\/(\d{4}-\d{2}(?:-\d{2})?)\/?$/);
+  if (!m || !DAILY[m[1]] || (m[2].length === 7 && !DAILY[m[1]].months)) return json({ error: 'not_found' }, 404, origin);
   const [, game, date] = m;
   if (!['GET', 'POST'].includes(req.method)) return json({ error: 'method' }, 405, origin);
   if (!dateOpen(date, Date.now())) return json({ error: 'closed' }, 410, origin);
