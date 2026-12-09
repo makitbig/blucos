@@ -1,14 +1,23 @@
 {
-  "_comment": "Name, intro line, icon, colours and store links come from games.json; this file has the page's own words. Text from the game's store listing (petal-garden/docs/store/play); screenshots are the store screenshots with the test ad strip cut off.",
-  "shots": 4,
+  "_comment": "Name, intro line, icon, colours and store links come from games.json; this file has the page's own words. Text from the game's store listing (petal-garden/docs/store/play); screenshots are the captioned Play store screenshots of 2026-12-06 (petal-garden/docs/store/play/screenshots), 540x1080.",
+  "shots": 7,
   "en": {
     "lead": "A gentle match-three puzzle where every flower bed you finish helps a real flower grow. Swap petals to make lines of three or more, clear the weeds and melt the frost, and watch each flower grow over three beds, from a small plant to full bloom.",
-    "story": {"title": "Why we made it", "paras": ["Our mothers love flowers. Watching them, we wished there were a game they could simply enjoy.", "One where no ads get in the way between puzzles, and where the fun of the game comes with the joy of growing flowers, one at a time."]},
+    "story": {
+      "title": "Why we made it",
+      "paras": [
+        "Our mothers love flowers. Watching them, we wished there were a game they could simply enjoy.",
+        "One where no ads get in the way between puzzles, and where the fun of the game comes with the joy of growing flowers, one at a time."
+      ]
+    },
     "shotsAlt": [
-      "The home screen and the cottage garden",
-      "A flower bed: swap petals to make lines",
-      "A flower card with its meaning and story",
-      "Today's flower, ready to send as a card"
+      "Match petals, grow real flowers",
+      "Watch each flower burst into bloom",
+      "Fill your own cottage garden",
+      "Eight gardens from around the world",
+      "Every flower has a meaning and a story",
+      "Send a flower to someone you love",
+      "Race a friend in two minutes"
     ],
     "sections": [
       {
@@ -28,9 +37,24 @@
         ]
       },
       {
+        "title": "Something new every day",
+        "items": [
+          "Today's beds: three new beds every day, easy, normal and hard",
+          "The flower calendar keeps a dot for each bed you finish, and a gold ring when you finish all three",
+          "Christmas Garden, until January 6: every snowy bed you finish hangs a winter flower on the tree"
+        ]
+      },
+      {
+        "title": "Play together",
+        "items": [
+          "A two-minute race on the very same board: make a room, join with a number, or send a challenge link",
+          "No account needed; pick any name you like"
+        ]
+      },
+      {
         "title": "At your own pace",
         "items": [
-          "No timers, no lives, no pressure",
+          "No timers and no lives in the gardens: play at your own pace",
           "Plays offline, in 10 languages"
         ]
       },
@@ -45,12 +69,21 @@
   },
   "ko": {
     "lead": "화단을 하나 끝낼 때마다 진짜 꽃이 자라는 편안한 3매치 퍼즐이에요. 꽃잎을 바꿔 같은 꽃잎을 3개 이상 맞추고, 잡초를 치우고 서리를 녹이면, 꽃 한 송이가 화단 세 곳에 걸쳐 작은 꽃에서 활짝 핀 꽃으로 자라요.",
-    "story": {"title": "이 게임을 만든 이유", "paras": ["저희 어머니들은 꽃을 참 좋아하세요. 그분들을 보면서, 편하게 즐기실 수 있는 게임이 하나 있으면 좋겠다고 생각했어요.", "판 사이사이 광고에 방해받지 않고 퍼즐을 풀면서, 꽃을 하나씩 키워 가는 즐거움도 느끼실 수 있도록요."]},
+    "story": {
+      "title": "이 게임을 만든 이유",
+      "paras": [
+        "저희 어머니들은 꽃을 참 좋아하세요. 그분들을 보면서, 편하게 즐기실 수 있는 게임이 하나 있으면 좋겠다고 생각했어요.",
+        "판 사이사이 광고에 방해받지 않고 퍼즐을 풀면서, 꽃을 하나씩 키워 가는 즐거움도 느끼실 수 있도록요."
+      ]
+    },
     "shotsAlt": [
-      "첫 화면과 코티지 정원",
-      "화단: 꽃잎을 바꿔 한 줄을 맞춰요",
-      "꽃말과 이야기가 담긴 꽃 카드",
-      "카드로 보내는 오늘의 꽃"
+      "꽃잎을 맞춰 진짜 꽃을 피워요",
+      "꽃이 활짝 피는 순간",
+      "나만의 코티지 정원",
+      "세계의 여덟 정원",
+      "꽃마다 꽃말과 이야기",
+      "사랑하는 사람에게 꽃을 보내요",
+      "친구와 2분 대결"
     ],
     "sections": [
       {
@@ -70,9 +103,24 @@
         ]
       },
       {
+        "title": "날마다 새로운 것",
+        "items": [
+          "오늘의 화단: 날마다 새 화단 세 곳, 쉬움·보통·어려움",
+          "꽃 달력에 끝낸 화단마다 점이 찍히고, 세 곳을 다 끝내면 금색 동그라미가 생겨요",
+          "크리스마스 정원, 1월 6일까지: 눈 내린 화단을 끝낼 때마다 트리에 겨울 꽃이 하나씩 달려요"
+        ]
+      },
+      {
+        "title": "친구와 함께",
+        "items": [
+          "똑같은 판으로 2분 대결: 방 만들기, 번호로 참여하기, 도전 링크 보내기",
+          "계정 없이, 원하는 이름으로 참여해요"
+        ]
+      },
+      {
         "title": "내 속도대로",
         "items": [
-          "시간 제한도, 하트도 없어요",
+          "정원에는 시간 제한도, 하트도 없어요. 내 속도대로 즐겨요",
           "오프라인 플레이, 10개 언어"
         ]
       },
