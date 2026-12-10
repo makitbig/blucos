@@ -12,6 +12,15 @@
   ],
   "shorts": [
     {
+      "id": "fjxuK95mFC4",
+      "lang": "en",
+      "title": {
+        "en": "Every snowy bed hangs a flower on the tree"
+      },
+      "game": "petalgarden",
+      "poster": "assets/shorts/fjxuK95mFC4.jpg"
+    },
+    {
       "id": "_zl27cwLtPE",
       "lang": "en",
       "title": {
@@ -240,6 +249,8 @@
     "9NQH6-JaIW8",
     "kBDNBe2uiHM",
     "nrLtnlmmD8I",
-    "_zl27cwLtPE"
+    "_zl27cwLtPE",
+    "UbAI-nr2lPY",
+    "fjxuK95mFC4"
   ]
 }
