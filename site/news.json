@@ -2,6 +2,29 @@
   "_comment": "News posts, newest first. Each post: id (used as the anchor), date (YYYY-MM-DD), optional game (shows its store buttons and a link to its page), title and paragraphs per language.",
   "posts": [
     {
+      "id": "fossildig-play",
+      "date": "2026-12-10",
+      "game": "fossildig",
+      "title": {
+        "en": "Fossil Dig is on Google Play too",
+        "ko": "화석 발굴도 Google Play에 나왔어요"
+      },
+      "paras": {
+        "en": [
+          "Our very first game, Fossil Dig: Dino Museum, is now on Google Play too. Until now it was only on the App Store, so Android players can finally dig with us.",
+          "It is a logic puzzle with a pickaxe. The numbers on dug squares tell you how many rocks are nearby, so you can work out where it is safe to dig. Every board can be solved by reasoning alone, never by guessing.",
+          "Each dig uncovers one part of a real prehistoric animal, from Tyrannosaurus to the woolly mammoth. Find the skull, body, legs and tail and the skeleton comes together, with a painting and a fun fact, ready to go on show in your own museum. Dig at real fossil sites like the Gobi Desert and the Jurassic seas of Europe, and try the Daily Dig, the same ground for everyone.",
+          "No ads between digs, ever, and it plays completely offline. If you find a bug or have an idea, email us. We read every message."
+        ],
+        "ko": [
+          "Blucos의 첫 번째 게임 화석 발굴: 공룡 박물관이 이제 Google Play에도 나왔어요. 그동안 App Store에만 있었는데, 이제 Android에서도 함께 발굴할 수 있어요.",
+          "곡괭이로 푸는 논리 퍼즐이에요. 판 칸의 숫자가 주변에 바위가 몇 개 있는지 알려 줘서, 어디를 파도 안전한지 추리할 수 있어요. 모든 판은 찍지 않고 추리만으로 풀 수 있어요.",
+          "발굴할 때마다 티라노사우루스부터 털매머드까지 진짜 고생물의 한 부분이 나와요. 머리, 몸통, 다리, 꼬리를 다 찾으면 뼈대가 완성되고, 그림과 재미있는 이야기와 함께 나만의 박물관에 전시돼요. 고비 사막, 유럽의 쥐라기 바다 같은 진짜 화석 산지를 돌아다니고, 모두가 같은 땅을 파는 오늘의 발굴에도 도전해 보세요.",
+          "발굴 사이에 광고는 절대 없고, 인터넷 없이도 모두 즐길 수 있어요. 버그를 찾았거나 바라는 점이 있으면 메일로 알려 주세요. 하나하나 읽어요."
+        ]
+      }
+    },
+    {
       "id": "starfall-play",
       "date": "2026-12-05",
       "game": "starfall",
