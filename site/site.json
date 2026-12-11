@@ -12,6 +12,15 @@
   ],
   "shorts": [
     {
+      "id": "lcVPyKxTnOo",
+      "lang": "en",
+      "title": {
+        "en": "Decorating a Christmas tree, one dig at a time"
+      },
+      "game": "fossildig",
+      "poster": "assets/shorts/lcVPyKxTnOo.jpg"
+    },
+    {
       "id": "fjxuK95mFC4",
       "lang": "en",
       "title": {
@@ -251,6 +260,7 @@
     "nrLtnlmmD8I",
     "_zl27cwLtPE",
     "UbAI-nr2lPY",
-    "fjxuK95mFC4"
+    "fjxuK95mFC4",
+    "lcVPyKxTnOo"
   ]
 }
