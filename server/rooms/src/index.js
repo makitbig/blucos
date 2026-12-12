@@ -34,6 +34,9 @@ const NAME_MAX = 8;
 const START_DELAY = 4000;          // every phone counts 3-2-1 toward the same startAt
 const ROOM_TTL = 10 * 60 * 1000;   // a room is deleted 10 minutes after its last write
 const STALE = 30 * 1000;           // every client polls at least every 3 s while in a room
+// After a round the host may sit on the results screen, out of the room and no longer polling. The next round waits
+// for them (nobody else may press Start) until they come back, leave, or have not been heard from for this long.
+const HOST_WAIT = 90 * 1000;
 const ORIGINS = ['capacitor://localhost', 'https://localhost', 'http://localhost', 'http://localhost:5188', 'http://localhost:5184', 'http://localhost:5180', 'http://localhost:5182', 'http://127.0.0.1:5182'];
 
 const cors = (origin) => (ORIGINS.includes(origin) ? {
@@ -147,7 +150,11 @@ export class Room {
   host(now) {
     const r = this.room;
     const h = r.players.findIndex((x) => x.p === r.hostP && !this.away(x, now));
-    return h >= 0 ? h : r.players.findIndex((x) => !this.away(x, now));
+    if (h >= 0) return h;
+    // 2026-12-12 (user): after a round a friend who pressed Again first became the host and could start alone. The
+    // host still on the results screen is not in the room, but still the host for a while: nobody may start yet
+    if (r.hostP && !r.players.some((x) => x.p === r.hostP) && now - (r.hostT || 0) < HOST_WAIT) return -1;
+    return r.players.findIndex((x) => !this.away(x, now));
   }
 
   view(p, now) {
@@ -189,6 +196,7 @@ export class Room {
     this.overNow = this.over(now, game);
     const me0 = okKey(p) && r.players.find((x) => x.p === p);
     if (me0 && !me0.left) me0.t = now;
+    if (okKey(p) && p === r.hostP) r.hostT = now;   // the host was heard from, in the room or on the results screen
     const reply = (status = 200, extra = {}) => new Response(JSON.stringify({ ...this.view(p, now), ...extra }), { status });
     if (action === 'get') {
       if (this.tidy(now)) await this.save();
@@ -220,6 +228,12 @@ export class Room {
     }
 
     const me = r.players.find((x) => x.p === p);
+    if (!me && action === 'leave' && p === r.hostP) {   // the host leaves from the results screen: the next in line takes over
+      const next = r.players.find((x) => !this.away(x, now));
+      r.hostP = next ? next.p : null;
+      await this.save();
+      return reply();
+    }
     if (!me) return reply(404, { error: 'not_in_room' });
 
     if (action === 'leave') {

@@ -151,4 +151,27 @@ if (process.argv.includes('--slow')) {
   assert.equal(v.players[1].late, true);
 }
 
+{ // 2026-12-12 (user): after a round, a friend who presses Again first must not become the host and start alone
+  const r5 = `${BASE}/v1/rooms/${game}/${String(1000 + ((+code + 2) % 9000))}`;
+  const k = (action, body) => fetch(`${r5}/${action}`, { method: 'POST', body: JSON.stringify(body) }).then((x) => x.json().then((j) => ({ status: x.status, ...j })));
+  const h = key(), f = key();
+  await k('join', { p: h, n: 'H' }); await k('join', { p: f, n: 'F' }); await k('start', { p: h });
+  await k('score', { p: h, s: 5, done: true }); await k('score', { p: f, s: 6, done: true });
+  let v = await k('join', { p: f, n: 'F' });   // the friend presses Again first; the host is still on the results screen
+  assert.deepEqual(v.players.map((x) => x.n), ['F']); assert.equal(v.host, -1);
+  v = await k('start', { p: f });
+  assert.equal(v.status, 403); assert.equal(v.startAt, null);
+  v = await k('join', { p: h, n: 'H' });   // the host presses Again: first in line, and the host again
+  assert.deepEqual(v.players.map((x) => x.n), ['H', 'F']); assert.equal(v.host, 0);
+  ok('after a round only the host may start the next one, even if a friend came back first');
+  await k('start', { p: h });
+  await k('score', { p: h, s: 5, done: true }); await k('score', { p: f, s: 6, done: true });
+  v = await k('join', { p: f, n: 'F' }); assert.equal(v.host, -1);
+  v = await k('leave', { p: h });   // the host leaves from the results screen: the friend takes over
+  assert.equal(v.status, 200);
+  v = await k('start', { p: f });
+  assert.notEqual(v.startAt, null);
+  ok('the host leaving from the results screen hands over the room');
+}
+
 console.log(`all ${n} passed`);
