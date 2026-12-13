@@ -12,6 +12,15 @@
   ],
   "shorts": [
     {
+      "id": "LFG1mZHrowE",
+      "lang": "en",
+      "title": {
+        "en": "When your pickaxe hits a rock"
+      },
+      "game": "fossildig",
+      "poster": "assets/shorts/LFG1mZHrowE.jpg"
+    },
+    {
       "id": "lcVPyKxTnOo",
       "lang": "en",
       "title": {
@@ -261,6 +270,7 @@
     "_zl27cwLtPE",
     "UbAI-nr2lPY",
     "fjxuK95mFC4",
-    "lcVPyKxTnOo"
+    "lcVPyKxTnOo",
+    "LFG1mZHrowE"
   ]
 }
