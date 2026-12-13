@@ -17,10 +17,12 @@
 // p is a random 16-character key the app makes for each match: not a device ID. Each room lives in its own
 // Durable Object and deletes itself 10 minutes after its last write. Nothing is logged.
 //
-// The same server also answers /v1/daily/{game}/{date}: where a Daily Challenge score stands that day (src/daily/board.js).
+// The same server also answers /v1/daily/{game}/{date}: where a Daily Challenge score stands that day (src/daily/board.js),
+// and /v1/mail/{game}/...: card mailboxes for friends who send each other cards in the app (src/mail/box.js).
 
 import { DAILY, DailyBoard, dateOpen } from './daily/board.js';
-export { DailyBoard };
+import { mail, Mailbox } from './mail/box.js';
+export { DailyBoard, Mailbox };
 
 // A new game is added here. round: a round started longer ago than this is over (a phone that slept never says done).
 const GAMES = {
@@ -58,6 +60,13 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
     const url = new URL(req.url);
     if (url.pathname.startsWith('/v1/daily/')) return daily(req, env, url, origin);
+    if (url.pathname.startsWith('/v1/mail/')) {
+      if (env.RL) {
+        const { success } = await env.RL.limit({ key: req.headers.get('CF-Connecting-IP') || '' });
+        if (!success) return json({ error: 'slow_down' }, 429, origin);
+      }
+      return mail(req, env, url, (body, status) => json(body, status, origin));
+    }
     const m = url.pathname.match(/^\/v1\/rooms\/([a-z0-9]+)\/(\d{4})(?:\/(join|start|score|leave))?\/?$/);
     if (!m) return json({ error: 'not_found' }, 404, origin);
     const [, game, code, action] = m;
