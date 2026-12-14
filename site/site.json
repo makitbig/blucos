@@ -12,6 +12,15 @@
   ],
   "shorts": [
     {
+      "id": "EMOwrDTpMY0",
+      "lang": "en",
+      "title": {
+        "en": "When your commute turns into a dig site"
+      },
+      "game": "fossildig",
+      "poster": "assets/shorts/EMOwrDTpMY0.jpg"
+    },
+    {
       "id": "LFG1mZHrowE",
       "lang": "en",
       "title": {
@@ -271,6 +280,7 @@
     "UbAI-nr2lPY",
     "fjxuK95mFC4",
     "lcVPyKxTnOo",
-    "LFG1mZHrowE"
+    "LFG1mZHrowE",
+    "EMOwrDTpMY0"
   ]
 }
