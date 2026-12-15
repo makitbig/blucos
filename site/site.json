@@ -12,6 +12,15 @@
   ],
   "shorts": [
     {
+      "id": "U6MXMq44kTQ",
+      "lang": "en",
+      "title": {
+        "en": "When two merge at the office"
+      },
+      "game": "evolution2048",
+      "poster": "assets/shorts/U6MXMq44kTQ.jpg"
+    },
+    {
       "id": "EMOwrDTpMY0",
       "lang": "en",
       "title": {
@@ -281,6 +290,7 @@
     "fjxuK95mFC4",
     "lcVPyKxTnOo",
     "LFG1mZHrowE",
-    "EMOwrDTpMY0"
+    "EMOwrDTpMY0",
+    "U6MXMq44kTQ"
   ]
 }
