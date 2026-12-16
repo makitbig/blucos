@@ -12,6 +12,15 @@
   ],
   "shorts": [
     {
+      "id": "np4IhVD_CV0",
+      "lang": "en",
+      "title": {
+        "en": "Two capybaras walk into a store"
+      },
+      "game": "evolution2048",
+      "poster": "assets/shorts/np4IhVD_CV0.jpg"
+    },
+    {
       "id": "U6MXMq44kTQ",
       "lang": "en",
       "title": {
@@ -291,6 +300,7 @@
     "lcVPyKxTnOo",
     "LFG1mZHrowE",
     "EMOwrDTpMY0",
-    "U6MXMq44kTQ"
+    "U6MXMq44kTQ",
+    "np4IhVD_CV0"
   ]
 }
