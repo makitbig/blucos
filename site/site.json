@@ -12,6 +12,15 @@
   ],
   "shorts": [
     {
+      "id": "Ccprlbhv0E8",
+      "lang": "en",
+      "title": {
+        "en": "Combo after combo | Star match puzzle"
+      },
+      "game": "starfall",
+      "poster": "assets/shorts/Ccprlbhv0E8.jpg"
+    },
+    {
       "id": "np4IhVD_CV0",
       "lang": "en",
       "title": {
@@ -301,6 +310,7 @@
     "LFG1mZHrowE",
     "EMOwrDTpMY0",
     "U6MXMq44kTQ",
-    "np4IhVD_CV0"
+    "np4IhVD_CV0",
+    "Ccprlbhv0E8"
   ]
 }
