@@ -28,6 +28,10 @@ def main():
     ids = [g['id'] for g in data['games']]
     for g in data['games']:
         assert (ROOT / g['icon']).is_file(), f"missing icon {g['icon']}"
+    # Unreleased games ("hidden": true, e.g. Hatch Bingo on hold) never go into the apps: a hidden entry in an app's
+    # code read as a feature hidden from App Review (Guideline 5.6, YK 2026-12-22). The website keeps games.json whole.
+    data = {**data, 'games': [g for g in data['games'] if not g.get('hidden')]}
+    ids = [g['id'] for g in data['games']]
     template = (ROOT / 'tools' / 'blucos-games.template.js').read_text()
     js = template.replace('/*BUNDLED*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':')))
     only = set(sys.argv[1:])  # optional game ids: sync just those (e.g. `sync.py hatchbingo`)
@@ -51,6 +55,9 @@ def main():
         for other in data['games']:
             if other['id'] != gid:
                 shutil.copyfile(ROOT / other['icon'], more / f"{other['id']}.png")
+        for stale in more.glob('*.png'):   # icons of games no longer in the apps' list (hidden or removed)
+            if stale.stem not in ids or stale.stem == gid:
+                stale.unlink()
         print(f'{gid}: www/blucos-games.js + blucos-share.js + blucos-sounds.js + blucos-langs.js + blucos-back.js + logo + {len(ids) - 1} icons')
 
 
