@@ -5,7 +5,7 @@ Every Blucos game draws its share pictures in one shared frame, so the three gam
 - Code: `tools/blucos-share.js` (`BlucosShare.render / link / share`). First made in Fossil Dig (9b661f6);
   this is now the master copy. `tools/sync.py` copies it to `www/blucos-share.js` in every game, with the
   logo at `www/assets/share/blucos-logo.png`. Edit it here, never in a game.
-- Examples: Fossil Dig `www/cards.js` (animal card, museum card), Hatch Bingo `www/cards.js`
+- Examples: Fossil Dig `www/cards.js` (animal card, museum card)
   (`drawCardShare`, `drawBookShare`, `openShareSheet`).
 
 ## Two pictures per game

@@ -25,7 +25,6 @@ GAME_PAGE = 'fossildig'
 
 # Per-game art for the previews: a banner for the card and a cutout that peeks out of it.
 ART = {
-    'hatchbingo': {'banner': 'banner-hatchbingo.webp', 'peek': 'hatch.webp', 'hero': 'hatch.webp'},
     'evolution2048': {'banner': 'banner-evolution2048.webp', 'peek': 'evo-dino.webp', 'hero': 'evo-dino.webp'},
     'fossildig': {'banner': 'banner-fossildig.webp', 'peek': 'fd-pickaxe.webp', 'hero': 'fd-bone.webp'},
     'starfall': {'banner': 'banner-starfall.webp', 'peek': 'star.webp', 'hero': 'star.webp'},

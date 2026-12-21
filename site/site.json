@@ -230,12 +230,6 @@
   ],
   "localPages": {
     "_comment": "Pages each game's own site has per language; anything missing falls back to English.",
-    "hatchbingo": {
-      "ko": {
-        "help": "ko.html",
-        "privacy": "privacy-ko.html"
-      }
-    },
     "evolution2048": {
       "ko": {
         "privacy": "privacy-ko.html"
@@ -262,10 +256,6 @@
   },
   "art": {
     "_comment": "Card and game-page art in assets/art/: a banner (640x320 WebP) and a cutout that peeks out of the card. A game without an entry gets a plain banner in its frame colours.",
-    "hatchbingo": {
-      "banner": "banner-hatchbingo.webp",
-      "peek": "hatch.webp"
-    },
     "evolution2048": {
       "banner": "banner-evolution2048.webp",
       "peek": "evo-dino.webp"

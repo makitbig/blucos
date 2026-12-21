@@ -3,7 +3,7 @@
 
 Writes www/blucos-games.js (loader + games.json bundled as the offline fallback), the other games'
 icons (www/assets/more/<id>.png), and the share-card frame (www/blucos-share.js) into each game repo. The game repos are expected next to this repo
-(../hatch-bingo, ../evolution-2048, ...). Run it after changing games.json, then commit in each game.
+(../evolution-2048, ../fossil-dig, ...). Run it after changing games.json, then commit in each game.
 
 Adding a game: put its 120px icon in icons/, add it to games.json and GAMES below, push this repo
 (the games already in stores pick it up from the web), then run this script for the next app updates.
@@ -15,7 +15,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GAMES = {  # id in games.json -> game repo folder next to this repo
-    'hatchbingo': 'hatch-bingo',
     'evolution2048': 'evolution-2048',
     'fossildig': 'fossil-dig',
     'starfall': 'starfall',
@@ -28,13 +27,13 @@ def main():
     ids = [g['id'] for g in data['games']]
     for g in data['games']:
         assert (ROOT / g['icon']).is_file(), f"missing icon {g['icon']}"
-    # Unreleased games ("hidden": true, e.g. Hatch Bingo on hold) never go into the apps: a hidden entry in an app's
+    # Unreleased games ("hidden": true) never go into the apps: a hidden entry in an app's
     # code read as a feature hidden from App Review (Guideline 5.6, YK 2026-12-22). The website keeps games.json whole.
     data = {**data, 'games': [g for g in data['games'] if not g.get('hidden')]}
     ids = [g['id'] for g in data['games']]
     template = (ROOT / 'tools' / 'blucos-games.template.js').read_text()
     js = template.replace('/*BUNDLED*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':')))
-    only = set(sys.argv[1:])  # optional game ids: sync just those (e.g. `sync.py hatchbingo`)
+    only = set(sys.argv[1:])  # optional game ids: sync just those (e.g. `sync.py petalgarden`)
     for gid, folder in GAMES.items():
         if only and gid not in only:
             continue
