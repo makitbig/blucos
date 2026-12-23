@@ -7,7 +7,8 @@
 // so a new game or a new store link shows up in every game without an app update. Offline, or before the
 // first fetch, the list bundled below is used. Nothing is sent but a plain GET of that one file.
 //
-//   BlucosGames.list(selfId, lang) -> [{ id, name, tagline, icon, link }]  (every game but selfId; link '' = coming soon)
+//   BlucosGames.list(selfId, lang) -> [{ id, name, tagline, icon, link }]  (every game but selfId; in the apps only those
+//                                     with a link for this phone's store; on the web link '' = coming soon)
 //   BlucosGames.refresh(onChange)  -> fetches the list; calls onChange() if it changed
 //   BlucosGames.shareLink(id)      -> the link for share text: https://blucos.studio/go/<id>/, which opens the
 //                                     store of the phone that opens it (the friend's, not the sharer's) once the
@@ -59,8 +60,11 @@ window.BlucosGames = (() => {
   const platform = () => (window.Capacitor && Capacitor.getPlatform ? Capacitor.getPlatform() : 'web');
   const link = (g) => (platform() === 'ios' ? g.ios : platform() === 'android' ? g.android : g.android || g.ios) || '';
 
+  // In the apps, only games this phone's store has: no "coming soon" rows, which App Review can read as a feature
+  // held back (Guideline 5.6, YK 2026-12-23). The web keeps them, with the game's page as the link.
   function list(selfId, lang) {
-    return data.games.filter((g) => g.id !== selfId && !g.hidden).map((g) => ({
+    const native = platform() === 'ios' || platform() === 'android';
+    return data.games.filter((g) => g.id !== selfId && !g.hidden && (!native || link(g))).map((g) => ({
       id: g.id,
       name: pick(g.name, lang),
       tagline: pick(g.tagline, lang),
