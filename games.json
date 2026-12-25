@@ -13,7 +13,7 @@
       },
       "icon": "icons/petalgarden.png",
       "ios": "",
-      "android": "",
+      "android": "https://play.google.com/store/apps/details?id=com.blucos.petalgarden",
       "site": "",
       "tagline": {
         "en": "Match petals, grow real flowers and send them as cards",
