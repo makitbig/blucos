@@ -12,6 +12,15 @@
   ],
   "shorts": [
     {
+      "id": "ZvfE7X6yjiQ",
+      "lang": "en",
+      "title": {
+        "en": "When three flowers match"
+      },
+      "game": "petalgarden",
+      "poster": "assets/shorts/ZvfE7X6yjiQ.jpg"
+    },
+    {
       "id": "Ccprlbhv0E8",
       "lang": "en",
       "title": {
@@ -302,6 +311,7 @@
     "U6MXMq44kTQ",
     "np4IhVD_CV0",
     "Ccprlbhv0E8",
-    "2dEGj8bP67E"
+    "2dEGj8bP67E",
+    "ZvfE7X6yjiQ"
   ]
 }
