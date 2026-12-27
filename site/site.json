@@ -12,6 +12,15 @@
   ],
   "shorts": [
     {
+      "id": "eMenKpCMTT0",
+      "lang": "en",
+      "title": {
+        "en": "Little dino vs. fire dragon: the 2048 rap battle"
+      },
+      "game": "evolution2048",
+      "poster": "assets/shorts/eMenKpCMTT0.jpg"
+    },
+    {
       "id": "ZvfE7X6yjiQ",
       "lang": "en",
       "title": {
@@ -312,6 +321,7 @@
     "np4IhVD_CV0",
     "Ccprlbhv0E8",
     "2dEGj8bP67E",
-    "ZvfE7X6yjiQ"
+    "ZvfE7X6yjiQ",
+    "eMenKpCMTT0"
   ]
 }
