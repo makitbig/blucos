@@ -12,6 +12,15 @@
   ],
   "shorts": [
     {
+      "id": "eHIryGAhpkk",
+      "lang": "en",
+      "title": {
+        "en": "When the museum closes, the dinos drop the beat"
+      },
+      "game": "fossildig",
+      "poster": "assets/shorts/eHIryGAhpkk.jpg"
+    },
+    {
       "id": "eMenKpCMTT0",
       "lang": "en",
       "title": {
@@ -322,6 +331,7 @@
     "Ccprlbhv0E8",
     "2dEGj8bP67E",
     "ZvfE7X6yjiQ",
-    "eMenKpCMTT0"
+    "eMenKpCMTT0",
+    "eHIryGAhpkk"
   ]
 }
