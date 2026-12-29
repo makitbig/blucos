@@ -12,6 +12,15 @@
   ],
   "shorts": [
     {
+      "id": "xUzP2sMd_5s",
+      "lang": "en",
+      "title": {
+        "en": "A winter night with Orion and Sirius"
+      },
+      "game": "starfall",
+      "poster": "assets/shorts/xUzP2sMd_5s.jpg"
+    },
+    {
       "id": "eHIryGAhpkk",
       "lang": "en",
       "title": {
@@ -332,6 +341,7 @@
     "2dEGj8bP67E",
     "ZvfE7X6yjiQ",
     "eMenKpCMTT0",
-    "eHIryGAhpkk"
+    "eHIryGAhpkk",
+    "xUzP2sMd_5s"
   ]
 }
