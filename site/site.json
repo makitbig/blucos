@@ -12,6 +12,15 @@
   ],
   "shorts": [
     {
+      "id": "vKfFlwMVqcg",
+      "lang": "en",
+      "title": {
+        "en": "One gentle touch and the garden wakes up"
+      },
+      "game": "petalgarden",
+      "poster": "assets/shorts/vKfFlwMVqcg.jpg"
+    },
+    {
       "id": "byaYYJy7o4E",
       "lang": "en",
       "title": {
@@ -352,6 +361,7 @@
     "eMenKpCMTT0",
     "eHIryGAhpkk",
     "xUzP2sMd_5s",
-    "byaYYJy7o4E"
+    "byaYYJy7o4E",
+    "vKfFlwMVqcg"
   ]
 }
