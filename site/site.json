@@ -12,6 +12,15 @@
   ],
   "shorts": [
     {
+      "id": "rL6yVuDKun8",
+      "lang": "en",
+      "title": {
+        "en": "She left the city for an old island garden"
+      },
+      "game": "petalgarden",
+      "poster": "assets/shorts/rL6yVuDKun8.jpg"
+    },
+    {
       "id": "vKfFlwMVqcg",
       "lang": "en",
       "title": {
@@ -362,6 +371,7 @@
     "eHIryGAhpkk",
     "xUzP2sMd_5s",
     "byaYYJy7o4E",
-    "vKfFlwMVqcg"
+    "vKfFlwMVqcg",
+    "rL6yVuDKun8"
   ]
 }
